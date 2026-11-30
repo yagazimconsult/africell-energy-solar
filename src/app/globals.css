@@ -167,6 +167,14 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
+/* Inventory app: hide navigation and buttons when printing a receipt or report. */
+@media print {
+  .no-print { display: none !important; }
+  .lg\:pl-\[264px\] { padding-left: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  body { background: #fff !important; }
+}
+
 /* Scroll reveal: cards and headings fade up as they enter the viewport (Deye-style polish).
    Pure CSS scroll-driven animation: no JavaScript; browsers without support simply show content. */
 @keyframes reveal-up {

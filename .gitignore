@@ -54,3 +54,6 @@ next-env.d.ts
 /.open-next/
 /.wrangler/
 .dev.vars*
+
+# Real inventory data (waybills, drivers, customers, prices): never on public GitHub
+/supabase-inventory/data/

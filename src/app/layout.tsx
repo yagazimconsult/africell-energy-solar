@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
-import { site } from "@/config/site";
+import { site, type Contact } from "@/config/site";
 import { getCatalogue } from "@/lib/catalog";
 import { getContact } from "@/lib/site-settings";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ContactProvider } from "@/components/ContactProvider";
 import { QuoteProvider } from "@/components/quote/QuoteProvider";
 import { AuthProvider } from "@/components/account/AuthProvider";
@@ -34,12 +35,38 @@ export const metadata: Metadata = {
   },
 };
 
+const FALLBACK_CONTACT: Contact = {
+  businessName: `${site.name} Aba`,
+  addressLine: "",
+  city: "Aba",
+  state: "Abia State",
+  country: "Nigeria",
+  phone: "",
+  phoneHref: "/contact",
+  whatsapp: "",
+  email: "",
+  mapUrl: "",
+  hours: [],
+  social: {},
+};
+
 export const viewport: Viewport = {
   themeColor: "#0a1628",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [{ categories }, contact] = await Promise.all([getCatalogue(), getContact()]);
+  // If the website's database is unreachable (e.g. the Supabase project is paused), keep rendering
+  // with an empty menu and basic contact details so the inventory app (own database) still works.
+  const [{ categories }, contact] = await Promise.all([
+    getCatalogue().catch((e: unknown) => {
+      console.warn("Website database unreachable:", e instanceof Error ? e.message : e);
+      return { categories: [], allProducts: [] };
+    }),
+    getContact().catch((e: unknown): Contact => {
+      console.warn("Website database unreachable:", e instanceof Error ? e.message : e);
+      return FALLBACK_CONTACT;
+    }),
+  ]);
 
   const menu: MenuCategory[] = categories.map((c) => ({
     slug: c.slug,
@@ -75,10 +102,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <ContactProvider contact={contact}>
           <AuthProvider>
           <QuoteProvider>
-            <Header categories={menu} />
-            <main id="main">{children}</main>
-            <Footer />
-            <FloatingWhatsApp />
+            <SiteChrome
+              header={<Header categories={menu} />}
+              footer={
+                <>
+                  <Footer />
+                  <FloatingWhatsApp />
+                </>
+              }
+            >
+              {children}
+            </SiteChrome>
           </QuoteProvider>
           </AuthProvider>
         </ContactProvider>

@@ -53,6 +53,10 @@ only when you say so.)
 
 ## Log
 
+### 2026-11-30 — Inventory app goes online with the website
+- The staff inventory app (`/inventory`, its own Supabase project) is now in GitHub and deploys with the website on Cloudflare.
+- The real data files (`supabase-inventory/data/`: waybills, drivers, customers, prices) stay on this computer only.
+
 ### 2026-11-30 — Ready for Cloudflare hosting
 - The website is now set up to run on **Cloudflare Workers** (free plan) instead of Vercel, using the official OpenNext Cloudflare adapter.
 - Pages still refresh from Supabase every 5 minutes, and `/api/revalidate?secret=...` still updates them at once (cache kept in Cloudflare KV).
@@ -228,11 +232,12 @@ only when you say so.)
    - **Deploy command:** `npx wrangler deploy`
 4. Under **Advanced → Build variables**, add the values from the `.env` file on this computer:
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   `NEXT_PUBLIC_INVENTORY_SUPABASE_URL`, `NEXT_PUBLIC_INVENTORY_SUPABASE_PUBLISHABLE_KEY` (inventory app at `/inventory`)
    (and `NEXT_PUBLIC_SITE_URL` once the domain is bought).
 5. Click **Deploy**. The first deploy creates the two KV caches by itself and gives a link like
    `https://africell-solar-aba.<your-name>.workers.dev`.
 6. In the Worker's **Settings → Variables and Secrets**, add `REVALIDATE_SECRET` as a **Secret** (same value as in `.env`).
-7. In **Supabase → Authentication → URL Configuration**, add `https://africell-solar-aba.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails).
+7. In **Supabase → Authentication → URL Configuration**, add `https://africell-solar-aba.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails). Do the same in the **inventory** Supabase project.
 
 After that, every change pushed to GitHub goes live automatically.
 When the domain is bought: Worker → **Settings → Domains & Routes → Add custom domain**.
