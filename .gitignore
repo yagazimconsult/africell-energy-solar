@@ -46,3 +46,11 @@ next-env.d.ts
 
 # local Claude Code settings (may hold machine-specific permissions)
 .claude/settings.local.json
+
+# Exported business reports (customer and sales data): keep out of GitHub
+/reports/
+
+# Cloudflare build output and local secrets
+/.open-next/
+/.wrangler/
+.dev.vars*

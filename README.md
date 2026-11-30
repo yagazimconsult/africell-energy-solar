@@ -14,7 +14,14 @@ cp .env.example .env   # then fill in the Supabase URL and publishable key
 npm install
 npm run dev            # http://localhost:3000
 npm run build          # production build
+npm run preview        # build for Cloudflare and run it locally
+npm run deploy         # build and deploy to Cloudflare Workers (needs `npx wrangler login`)
 ```
+
+## Hosting (Cloudflare Workers)
+
+Hosted on Cloudflare Workers with [@opennextjs/cloudflare](https://opennext.js.org/cloudflare). Config: `wrangler.jsonc` and `open-next.config.ts`.
+ISR and cache tags use two Workers KV namespaces (created on first deploy). `NEXT_PUBLIC_*` values are **build variables**; `REVALIDATE_SECRET` (and Resend keys) are Worker **secrets**. Step-by-step setup is in `docs/PROGRESS.md`.
 
 ## Where things live
 

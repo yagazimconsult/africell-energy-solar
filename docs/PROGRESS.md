@@ -13,7 +13,7 @@ only when you say so.)
 | Where | Link | Notes |
 |---|---|---|
 | On this computer | http://localhost:3000 | Works while the site is running on this PC. |
-| Online preview (any phone or computer) | _Not set up yet_ | Will be a Vercel link once you connect the GitHub repo to Vercel. See "How to get an online preview link" below. |
+| Online (any phone or computer) | _Not live yet_ | Will be a Cloudflare link (`https://africell-solar-aba.<your-name>.workers.dev`) once you connect the GitHub repo to Cloudflare. See "How to put the website online (Cloudflare)" below. |
 | Code | https://github.com/yagazimconsult/africell-energy-solar | Every change is committed here with a description. |
 
 ---
@@ -38,7 +38,7 @@ only when you say so.)
 | Email | ✅ africellaba@gmail.com |
 | Facebook page (Africell Aba) | ✅ Linked in footer and Contact page |
 | Written brand permission from Africell Lagos | ✅ Received |
-| Online preview link (Vercel) | ⏳ Waiting for you to connect Vercel |
+| Online hosting (Cloudflare) | ⏳ Project ready; waiting for you to connect GitHub in Cloudflare |
 | Domain name | ⏳ Not bought yet |
 | Inverter & solar panel datasheets from Lagos | ⏳ Waiting on supplier |
 
@@ -52,6 +52,13 @@ only when you say so.)
 ---
 
 ## Log
+
+### 2026-11-30 — Ready for Cloudflare hosting
+- The website is now set up to run on **Cloudflare Workers** (free plan) instead of Vercel, using the official OpenNext Cloudflare adapter.
+- Pages still refresh from Supabase every 5 minutes, and `/api/revalidate?secret=...` still updates them at once (cache kept in Cloudflare KV).
+- Tested: the Cloudflare build works and the site is 1.5 MB compressed (free limit is 3 MB).
+- Next.js updated to 15.5.29 (needed by the adapter).
+- Supabase had paused the free project after a week with no visits; it was restored the same day. Once the site is online and getting visits this stops happening.
 
 ### 2026-11-20 — Facebook page linked
 - The **Africell Aba** Facebook page is now linked from the footer (every page) and the Contact page
@@ -211,13 +218,21 @@ only when you say so.)
 
 ---
 
-## How to get an online preview link
+## How to put the website online (Cloudflare)
 
-1. Go to https://vercel.com and sign in **with the yagazimconsult GitHub account**.
-2. Click **Add New → Project**, choose `africell-energy-solar`, click **Import**.
-3. Under **Environment Variables**, add the two values from the `.env` file on this computer:
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-4. Click **Deploy**. After a minute or two you get a link like
-   `https://africell-energy-solar.vercel.app` that opens on any phone or computer.
+1. Go to https://dash.cloudflare.com and sign in (or create a free account).
+2. Open **Workers & Pages → Create → Import a repository**, connect **GitHub** with the **yagazimconsult** account and pick `africell-energy-solar`.
+3. Settings:
+   - **Project name:** `africell-solar-aba` (must match `wrangler.jsonc`)
+   - **Build command:** `npx opennextjs-cloudflare build`
+   - **Deploy command:** `npx wrangler deploy`
+4. Under **Advanced → Build variables**, add the values from the `.env` file on this computer:
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   (and `NEXT_PUBLIC_SITE_URL` once the domain is bought).
+5. Click **Deploy**. The first deploy creates the two KV caches by itself and gives a link like
+   `https://africell-solar-aba.<your-name>.workers.dev`.
+6. In the Worker's **Settings → Variables and Secrets**, add `REVALIDATE_SECRET` as a **Secret** (same value as in `.env`).
+7. In **Supabase → Authentication → URL Configuration**, add `https://africell-solar-aba.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails).
 
-After that, every change pushed to GitHub updates the preview link automatically.
+After that, every change pushed to GitHub goes live automatically.
+When the domain is bought: Worker → **Settings → Domains & Routes → Add custom domain**.

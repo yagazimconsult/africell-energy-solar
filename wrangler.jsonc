@@ -1,0 +1,23 @@
+// Cloudflare Workers config for the Africell Aba website (built with @opennextjs/cloudflare).
+// No secrets here: set them in the Cloudflare dashboard (Settings → Variables and Secrets).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "africell-solar-aba",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Lets the worker call itself to refresh pages in the background (ISR).
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "africell-solar-aba" }
+  ],
+  // Page cache and cache-tag store. Wrangler creates both namespaces on the first deploy.
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV" },
+    { "binding": "NEXT_TAG_CACHE_KV" }
+  ],
+  "observability": { "enabled": true }
+}
