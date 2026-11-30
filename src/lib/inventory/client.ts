@@ -14,7 +14,7 @@ let client: SupabaseClient | null = null;
 export function inv(): SupabaseClient {
   if (!client) {
     client = createClient(url ?? "http://localhost", key ?? "missing", {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "africell-aba-inventory-auth" },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "africell-aba-inventory-auth" },
     });
   }
   return client;

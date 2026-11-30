@@ -9,8 +9,11 @@ let client: SupabaseClient | null = null;
 
 export function browserSupabase() {
   if (!client) {
+    // Email links for the staff inventory app (/inventory) carry tokens for the inventory's own
+    // Supabase project, so the website's client must leave those URLs alone.
+    const inInventory = typeof window !== "undefined" && window.location.pathname.startsWith("/inventory");
     client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "africell-aba-auth" },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !inInventory, storageKey: "africell-aba-auth" },
     });
   }
   return client;

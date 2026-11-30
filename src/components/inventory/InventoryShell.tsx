@@ -136,6 +136,8 @@ export function InventoryShell({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<"loading" | "signed-out" | "ready" | "problem">("loading");
   const [profile, setProfile] = useState<InvProfile | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  // True after someone opens a "reset your password" email link: show the new-password screen.
+  const [recovering, setRecovering] = useState(false);
 
   const loadProfile = useCallback(async (session: Session | null) => {
     if (!session) {
@@ -169,6 +171,7 @@ export function InventoryShell({ children }: { children: React.ReactNode }) {
     const sb = inv();
     sb.auth.getSession().then(({ data }) => loadProfile(data.session));
     const { data: sub } = sb.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecovering(true);
       if (event === "SIGNED_OUT") void loadProfile(null);
       else if (event === "SIGNED_IN" || event === "USER_UPDATED") setTimeout(() => void loadProfile(session), 0);
     });
@@ -187,6 +190,7 @@ export function InventoryShell({ children }: { children: React.ReactNode }) {
   );
 
   if (!inventoryConfigured) return <NotConfigured />;
+  if (recovering) return <SetNewPassword onDone={() => setRecovering(false)} />;
   if (state === "loading") return <ShellSkeleton />;
   if (state === "problem")
     return (
@@ -495,35 +499,179 @@ function AuthScreen({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Where email links (confirm account, reset password) send people back to. */
+function inventoryLink() {
+  return `${window.location.origin}/inventory`;
+}
+
+function friendlyAuthError(message: string) {
+  if (message === "Invalid login credentials") return "That email or password is not right.";
+  if (/email not confirmed/i.test(message)) return "Please confirm your email first: open the link we sent you, then sign in.";
+  if (/already registered|already been registered/i.test(message)) return "An account with this email already exists. Sign in, or use “Forgot password”.";
+  if (/rate limit|too many/i.test(message)) return "Too many attempts. Please wait a few minutes and try again.";
+  if (/signups? not allowed|sign-?ups? (are )?disabled/i.test(message)) return "New accounts are switched off. Ask the administrator to add you.";
+  return message;
+}
+
+type SignInMode = "signin" | "register" | "forgot";
+
 function SignIn() {
+  const [mode, setMode] = useState<SignInMode>("signin");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  function switchTo(next: SignInMode) {
+    setMode(next);
+    setError(null);
+    setNotice(null);
+    setPassword("");
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError(null);
-    const { error: err } = await inv().auth.signInWithPassword({ email: email.trim(), password });
-    if (err) setError(err.message === "Invalid login credentials" ? "That email or password is not right." : err.message);
+    setNotice(null);
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (mode === "register") {
+      if (name.trim().length < 2) return setError("Please enter your full name.");
+      if (password.length < 8) return setError("Your password needs at least 8 characters.");
+    }
+
+    setBusy(true);
+    if (mode === "signin") {
+      const { error: err } = await inv().auth.signInWithPassword({ email: cleanEmail, password });
+      if (err) setError(friendlyAuthError(err.message));
+    } else if (mode === "register") {
+      const { data, error: err } = await inv().auth.signUp({
+        email: cleanEmail,
+        password,
+        options: { data: { full_name: name.trim() }, emailRedirectTo: inventoryLink() },
+      });
+      if (err) setError(friendlyAuthError(err.message));
+      // With email confirmation on there is no session yet; with it off the shell opens "Waiting for approval".
+      else if (!data.session) {
+        switchTo("signin");
+        setNotice(`Almost done. We sent a confirmation link to ${cleanEmail}: open it, then sign in. The administrator will then approve your access.`);
+      }
+    } else {
+      const { error: err } = await inv().auth.resetPasswordForEmail(cleanEmail, { redirectTo: inventoryLink() });
+      if (err && /rate limit|too many/i.test(err.message)) setError(friendlyAuthError(err.message));
+      // Same answer whether or not the email has an account, so nobody can probe who works here.
+      else setNotice(`If ${cleanEmail} has an account, a link to choose a new password is on its way. Check your inbox (and spam).`);
+    }
     setBusy(false);
   }
 
+  const title = mode === "signin" ? "Sign in" : mode === "register" ? "Request access" : "Reset your password";
+  const intro =
+    mode === "signin"
+      ? "Africell staff in Aba and Lagos."
+      : mode === "register"
+        ? "Create your account. The administrator approves it and gives you your role (Aba or Lagos) before you can see anything."
+        : "Enter your email and we’ll send you a link to choose a new password.";
+
   return (
     <AuthScreen>
-      <h1 className="font-display text-[1.35rem] font-extrabold tracking-tight">Sign in</h1>
-      <p className="mt-1.5 text-sm text-slate-500">Use the account the administrator created for you.</p>
-      <form onSubmit={submit} className="mt-7 space-y-5">
+      <h1 className="font-display text-[1.35rem] font-extrabold tracking-tight">{title}</h1>
+      <p className="mt-1.5 text-sm text-slate-500">{intro}</p>
+      <form onSubmit={submit} className="mt-7 space-y-5" noValidate={mode === "register"}>
+        {mode === "register" && (
+          <Field label="Full name">
+            <input className={inputCls} required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          </Field>
+        )}
         <Field label="Email">
           <input className={inputCls} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
-        <Field label="Password">
-          <input className={inputCls} type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        {mode !== "forgot" && (
+          <Field label={mode === "register" ? "Choose a password (8+ characters)" : "Password"}>
+            <input
+              className={inputCls}
+              type="password"
+              required
+              autoComplete={mode === "register" ? "new-password" : "current-password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </Field>
+        )}
+        {mode === "signin" && (
+          <div className="-mt-2 text-right">
+            <button type="button" onClick={() => switchTo("forgot")} className="text-[13px] font-semibold text-brand hover:underline">
+              Forgot password?
+            </button>
+          </div>
+        )}
+        {error && <Alert tone="bad">{error}</Alert>}
+        {notice && <Alert tone="ok">{notice}</Alert>}
+        <button className={`${btnPrimary} h-11 w-full`} disabled={busy}>
+          {busy && <Spinner />} {mode === "signin" ? "Sign in" : mode === "register" ? "Create account" : "Send reset link"}
+        </button>
+      </form>
+      <p className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
+        {mode === "signin" ? (
+          <>
+            New to the team?{" "}
+            <button type="button" onClick={() => switchTo("register")} className="font-semibold text-brand hover:underline">
+              Request access
+            </button>
+          </>
+        ) : (
+          <button type="button" onClick={() => switchTo("signin")} className="font-semibold text-brand hover:underline">
+            Back to sign in
+          </button>
+        )}
+      </p>
+    </AuthScreen>
+  );
+}
+
+function SetNewPassword({ onDone }: { onDone: () => void }) {
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (password.length < 8) return setError("Your password needs at least 8 characters.");
+    if (password !== confirm) return setError("The two passwords don’t match.");
+    setBusy(true);
+    const { error: err } = await inv().auth.updateUser({ password });
+    setBusy(false);
+    if (err) setError("We couldn’t update your password. The link may have expired: request a new one from the sign-in page.");
+    else setDone(true);
+  }
+
+  if (done)
+    return (
+      <AuthScreen>
+        <h1 className="font-display text-xl font-extrabold">Password updated</h1>
+        <p className="mt-2 text-sm text-slate-500">Use your new password next time you sign in.</p>
+        <button onClick={onDone} className={`${btnPrimary} mt-6 h-11 w-full`}>Continue to inventory</button>
+      </AuthScreen>
+    );
+
+  return (
+    <AuthScreen>
+      <h1 className="font-display text-[1.35rem] font-extrabold tracking-tight">Choose a new password</h1>
+      <form onSubmit={submit} className="mt-7 space-y-5" noValidate>
+        <Field label="New password (8+ characters)">
+          <input className={inputCls} type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        </Field>
+        <Field label="Repeat new password">
+          <input className={inputCls} type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         </Field>
         {error && <Alert tone="bad">{error}</Alert>}
         <button className={`${btnPrimary} h-11 w-full`} disabled={busy}>
-          {busy && <Spinner />} Sign in
+          {busy && <Spinner />} Save new password
         </button>
       </form>
     </AuthScreen>

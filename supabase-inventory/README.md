@@ -27,10 +27,11 @@ Website  ──►  Supabase project orwexjkqmlpafqtjyqul   (catalogue, enquirie
    Never put the **secret** / service-role key in this app or in chat.
 3. **Create the first user.** In the inventory project: **Authentication → Users → Add user → Create new user**
    (tick *Auto Confirm User*). The first user created automatically becomes the **administrator**.
-4. **Switch off public sign-ups.** **Authentication → Sign In / Providers → Email**, turn off
-   *Allow new users to sign up*. Staff are added by the administrator only.
-5. **Add the other people** (Aba staff, Lagos) the same way, then open **Inventory → Users & roles** and give
-   each one a role. New accounts wait as *Awaiting approval* and can see nothing until then.
+4. **Leave sign-ups ON.** Staff use **Request access** on the sign-in screen. New accounts wait as
+   *Awaiting approval* and the database shows them nothing until the administrator gives them a role
+   under **Inventory → Users & roles**. Staff reset their own password with **Forgot password?**.
+5. **Email links:** in **Authentication → URL Configuration** add `http://localhost:3000/inventory` and the live
+   `https://…workers.dev/inventory` address to the Redirect URLs, or confirm/reset links will not open the app.
 6. Start the website (`Start website.cmd`) and open <http://localhost:3000/inventory>.
 
 ## 2. Who can do what
@@ -75,4 +76,4 @@ Selling more than is in stock is blocked. An administrator can cancel a sale (st
 ## 7. Known limits / next steps
 
 * The Free Supabase plan pauses an unused project after about a week and has no automatic backups. Use the Pro plan (or export regularly) before relying on this for real stock.
-* Not yet built: email/WhatsApp notification to Lagos when stock goes low (alerts are shown in the app), password-reset screen (use Supabase → Authentication → Users), PDF export of receipts (use *Print → Save as PDF*).
+* Not yet built: email/WhatsApp notification to Lagos when stock goes low (alerts are shown in the app), PDF export of receipts (use *Print → Save as PDF*).

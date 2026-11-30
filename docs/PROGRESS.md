@@ -53,6 +53,10 @@ only when you say so.)
 
 ## Log
 
+### 2026-11-30 — Inventory: staff sign up and reset passwords themselves
+- The inventory sign-in screen now has **Request access** (name, email, password) and **Forgot password?**.
+- New accounts wait as *Awaiting approval* and see nothing until the administrator gives them a role (Aba staff or Lagos) in **Users & roles**.
+
 ### 2026-11-30 — Inventory app goes online with the website
 - The staff inventory app (`/inventory`, its own Supabase project) is now in GitHub and deploys with the website on Cloudflare.
 - The real data files (`supabase-inventory/data/`: waybills, drivers, customers, prices) stay on this computer only.
