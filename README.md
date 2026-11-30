@@ -13,7 +13,7 @@ Home · Products (Brand → Category → Series → Model) · Solutions · Suppo
 cp .env.example .env   # then fill in the Supabase URL and publishable key
 npm install
 npm run dev            # http://localhost:3000
-npm run build          # production build
+npm run build          # Cloudflare production build (plain Next.js: npm run build:next)
 npm run preview        # build for Cloudflare and run it locally
 npm run deploy         # build and deploy to Cloudflare Workers (needs `npx wrangler login`)
 ```

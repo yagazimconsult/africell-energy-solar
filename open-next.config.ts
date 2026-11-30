@@ -6,8 +6,13 @@ import kvIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cac
 import kvNextTagCache from "@opennextjs/cloudflare/overrides/tag-cache/kv-next-tag-cache";
 import memoryQueue from "@opennextjs/cloudflare/overrides/queue/memory-queue";
 
-export default defineCloudflareConfig({
-  incrementalCache: kvIncrementalCache,
-  tagCache: kvNextTagCache,
-  queue: memoryQueue,
-});
+export default {
+  ...defineCloudflareConfig({
+    incrementalCache: kvIncrementalCache,
+    tagCache: kvNextTagCache,
+    queue: memoryQueue,
+  }),
+  // "npm run build" runs the Cloudflare build (so the dashboard default works);
+  // the plain Next.js build it wraps is "npm run build:next".
+  buildCommand: "npm run build:next",
+};
