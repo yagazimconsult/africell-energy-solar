@@ -13,7 +13,7 @@ only when you say so.)
 | Where | Link | Notes |
 |---|---|---|
 | On this computer | http://localhost:3000 | Works while the site is running on this PC. |
-| Online (any phone or computer) | _Not live yet_ | Will be a Cloudflare link (`https://africell-solar-aba.<your-name>.workers.dev`) once you connect the GitHub repo to Cloudflare. See "How to put the website online (Cloudflare)" below. |
+| Online (any phone or computer) | _Not live yet_ | Will be a Cloudflare link (`https://africell-energy-solar.<your-name>.workers.dev`) once you connect the GitHub repo to Cloudflare. See "How to put the website online (Cloudflare)" below. |
 | Code | https://github.com/yagazimconsult/africell-energy-solar | Every change is committed here with a description. |
 
 ---
@@ -231,7 +231,7 @@ only when you say so.)
 1. Go to https://dash.cloudflare.com and sign in (or create a free account).
 2. Open **Workers & Pages → Create → Import a repository**, connect **GitHub** with the **yagazimconsult** account and pick `africell-energy-solar`.
 3. Settings:
-   - **Project name:** `africell-solar-aba` (must match `wrangler.jsonc`)
+   - **Project name:** `africell-energy-solar` (must match `wrangler.jsonc`)
    - **Build command:** `npx opennextjs-cloudflare build`
    - **Deploy command:** `npx wrangler deploy`
 4. Under **Advanced → Build variables**, add the values from the `.env` file on this computer:
@@ -239,9 +239,9 @@ only when you say so.)
    `NEXT_PUBLIC_INVENTORY_SUPABASE_URL`, `NEXT_PUBLIC_INVENTORY_SUPABASE_PUBLISHABLE_KEY` (inventory app at `/inventory`)
    (and `NEXT_PUBLIC_SITE_URL` once the domain is bought).
 5. Click **Deploy**. The first deploy creates the two KV caches by itself and gives a link like
-   `https://africell-solar-aba.<your-name>.workers.dev`.
+   `https://africell-energy-solar.<your-name>.workers.dev`.
 6. In the Worker's **Settings → Variables and Secrets**, add `REVALIDATE_SECRET` as a **Secret** (same value as in `.env`).
-7. In **Supabase → Authentication → URL Configuration**, add `https://africell-solar-aba.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails). Do the same in the **inventory** Supabase project.
+7. In **Supabase → Authentication → URL Configuration**, add `https://africell-energy-solar.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails). Do the same in the **inventory** Supabase project.
 
 After that, every change pushed to GitHub goes live automatically.
 When the domain is bought: Worker → **Settings → Domains & Routes → Add custom domain**.

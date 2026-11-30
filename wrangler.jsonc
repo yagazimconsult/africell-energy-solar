@@ -2,7 +2,7 @@
 // No secrets here: set them in the Cloudflare dashboard (Settings → Variables and Secrets).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "africell-solar-aba",
+  "name": "africell-energy-solar",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -12,7 +12,7 @@
   },
   // Lets the worker call itself to refresh pages in the background (ISR).
   "services": [
-    { "binding": "WORKER_SELF_REFERENCE", "service": "africell-solar-aba" }
+    { "binding": "WORKER_SELF_REFERENCE", "service": "africell-energy-solar" }
   ],
   // Page cache and cache-tag store. Wrangler creates both namespaces on the first deploy.
   "kv_namespaces": [
