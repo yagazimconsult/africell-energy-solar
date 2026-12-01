@@ -13,7 +13,7 @@ only when you say so.)
 | Where | Link | Notes |
 |---|---|---|
 | On this computer | http://localhost:3000 | Works while the site is running on this PC. |
-| Online (any phone or computer) | _Not live yet_ | Will be a Cloudflare link (`https://africell-energy-solar.<your-name>.workers.dev`) once you connect the GitHub repo to Cloudflare. See "How to put the website online (Cloudflare)" below. |
+| Online (any phone or computer) | https://africell-energy-solar.yagazimconsult.workers.dev | Live on Cloudflare. Every push to GitHub updates it in about 4 minutes. Staff inventory: https://africell-energy-solar.yagazimconsult.workers.dev/inventory |
 | Code | https://github.com/yagazimconsult/africell-energy-solar | Every change is committed here with a description. |
 
 ---
@@ -38,7 +38,7 @@ only when you say so.)
 | Email | ✅ africellaba@gmail.com |
 | Facebook page (Africell Aba) | ✅ Linked in footer and Contact page |
 | Written brand permission from Africell Lagos | ✅ Received |
-| Online hosting (Cloudflare) | ⏳ Project ready; waiting for you to connect GitHub in Cloudflare |
+| Online hosting (Cloudflare) | ✅ Live: https://africell-energy-solar.yagazimconsult.workers.dev |
 | Domain name | ⏳ Not bought yet |
 | Inverter & solar panel datasheets from Lagos | ⏳ Waiting on supplier |
 
@@ -52,6 +52,12 @@ only when you say so.)
 ---
 
 ## Log
+
+### 2026-12-01 — Website and inventory are live on Cloudflare
+- Website: https://africell-energy-solar.yagazimconsult.workers.dev
+- Inventory (staff only): https://africell-energy-solar.yagazimconsult.workers.dev/inventory
+- Checked live: home, products, contact, sizing guide, account, quote, inventory sign-in, sitemap and robots all load; no browser errors.
+- Build fixes: Worker name matches the dashboard, `npm run build` does the Cloudflare build, public Supabase values in `.env.production`, first deploy created the two KV caches.
 
 ### 2026-11-30 — Inventory: staff sign up and reset passwords themselves
 - The inventory sign-in screen now has **Request access** (name, email, password) and **Forgot password?**.
@@ -239,9 +245,9 @@ only when you say so.)
    `NEXT_PUBLIC_INVENTORY_SUPABASE_URL`, `NEXT_PUBLIC_INVENTORY_SUPABASE_PUBLISHABLE_KEY` (inventory app at `/inventory`)
    (and `NEXT_PUBLIC_SITE_URL` once the domain is bought).
 5. Click **Deploy**. The first deploy creates the two KV caches by itself and gives a link like
-   `https://africell-energy-solar.<your-name>.workers.dev`.
+   `https://africell-energy-solar.yagazimconsult.workers.dev`.
 6. In the Worker's **Settings → Variables and Secrets**, add `REVALIDATE_SECRET` as a **Secret** (same value as in `.env`).
-7. In **Supabase → Authentication → URL Configuration**, add `https://africell-energy-solar.<your-name>.workers.dev/**` to the Redirect URLs (needed for password-reset emails). Do the same in the **inventory** Supabase project.
+7. In **Supabase → Authentication → URL Configuration**, add `https://africell-energy-solar.yagazimconsult.workers.dev/**` to the Redirect URLs (needed for password-reset emails). Do the same in the **inventory** Supabase project.
 
 After that, every change pushed to GitHub goes live automatically.
 When the domain is bought: Worker → **Settings → Domains & Routes → Add custom domain**.
