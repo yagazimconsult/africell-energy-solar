@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useInv } from "@/components/inventory/InventoryShell";
+import { AgentField, agentNames, normaliseAgent } from "@/components/inventory/AgentField";
 import { Alert, Card, ErrorBox, Field, Loading, PageHeader, btnGhost, btnSun, inputCls } from "@/components/inventory/ui";
 import { inv } from "@/lib/inventory/client";
 import { errorMessage, useQuery } from "@/lib/inventory/hooks";
@@ -40,6 +41,7 @@ export default function NewInvoicePage() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [saveCustomer, setSaveCustomer] = useState(true);
+  const [agent, setAgent] = useState("");
   const [issuedOn, setIssuedOn] = useState(localDate());
   const [validUntil, setValidUntil] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
@@ -48,6 +50,7 @@ export default function NewInvoicePage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  const agents = useMemo(() => agentNames(data?.customers ?? []), [data]);
   const stockById = useMemo(() => new Map((data?.stock ?? []).map((s) => [s.product_id, s])), [data]);
   const total = lines.reduce((a, l) => a + (Number(l.qty) || 0) * (Number(l.price) || 0), 0);
 
@@ -95,6 +98,7 @@ export default function NewInvoicePage() {
           customer_phone: phone,
           customer_address: address,
           save_customer: !customerId && saveCustomer,
+          agent: customerId ? null : normaliseAgent(agent, agents) || null,
           issued_on: issuedOn,
           valid_until: valid,
           notes,
@@ -128,6 +132,11 @@ export default function NewInvoicePage() {
               <Field label="Customer name" hint="Type any name. It does not have to be a saved customer."><input className={inputCls} required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name or company" /></Field>
               <Field label="Phone" optional><input className={inputCls} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0803 000 0000" /></Field>
               <Field label="Address" optional className="sm:col-span-2"><input className={inputCls} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, town" /></Field>
+              {customerId ? (
+                <p className="text-sm text-slate-600 sm:col-span-2">Agent: {data.customers.find((c) => c.id === customerId)?.agent?.trim() || <span className="text-slate-400">none (came on their own)</span>}</p>
+              ) : (
+                saveCustomer && <AgentField value={agent} onChange={setAgent} agents={agents} className="sm:col-span-2" />
+              )}
               {!customerId && (
                 <label className="flex items-center gap-2.5 text-sm text-slate-600 sm:col-span-2">
                   <input type="checkbox" className="size-4 accent-brand" checked={saveCustomer} onChange={(e) => setSaveCustomer(e.target.checked)} /> Save this customer for next time

@@ -111,6 +111,8 @@ export interface Customer {
   phone: string | null;
   email: string | null;
   address: string | null;
+  /** Name of the agent who brought this customer; null when they came on their own. */
+  agent: string | null;
   created_at: string;
 }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Footprints, Loader2, Truck } from "lucide-react";
 import { useInv } from "@/components/inventory/InventoryShell";
+import { AgentField, agentNames, normaliseAgent } from "@/components/inventory/AgentField";
 import { Alert, Card, CheckCard, ErrorBox, Field, Loading, PageHeader, btnGhost, btnSun, inputCls } from "@/components/inventory/ui";
 import { inv } from "@/lib/inventory/client";
 import { errorMessage, useQuery } from "@/lib/inventory/hooks";
@@ -32,6 +33,7 @@ export default function NewSalePage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [saveCustomer, setSaveCustomer] = useState(true);
+  const [agent, setAgent] = useState("");
   const [soldAt, setSoldAt] = useState(nowLocal());
   const [lines, setLines] = useState<Line[]>([]);
   const [method, setMethod] = useState<Sale["payment_method"]>("transfer");
@@ -65,6 +67,7 @@ export default function NewSalePage() {
       .catch(() => undefined);
   }, []);
 
+  const agents = useMemo(() => agentNames(data?.customers ?? []), [data]);
   const stockById = useMemo(() => new Map((data?.stock ?? []).map((s) => [s.product_id, s])), [data]);
   const total = lines.reduce((a, l) => a + (Number(l.qty) || 0) * (Number(l.price) || 0), 0);
 
@@ -123,6 +126,7 @@ export default function NewSalePage() {
           customer_name: name,
           customer_phone: phone,
           save_customer: !customerId && saveCustomer,
+          agent: customerId ? null : normaliseAgent(agent, agents) || null,
           sold_at: localToIso(soldAt),
           payment_method: method,
           payment_reference: reference,
@@ -186,6 +190,11 @@ export default function NewSalePage() {
                 <label className="flex items-center gap-2.5 self-end pb-3 text-sm text-slate-600">
                   <input type="checkbox" className="size-4 accent-brand" checked={saveCustomer} onChange={(e) => setSaveCustomer(e.target.checked)} /> Save this customer for next time
                 </label>
+              )}
+              {customerId ? (
+                <p className="text-sm text-slate-600 sm:col-span-2">Agent: {data.customers.find((c) => c.id === customerId)?.agent?.trim() || <span className="text-slate-400">none (came on their own)</span>}</p>
+              ) : (
+                saveCustomer && <AgentField value={agent} onChange={setAgent} agents={agents} className="sm:col-span-2" />
               )}
             </div>
           </Card>
