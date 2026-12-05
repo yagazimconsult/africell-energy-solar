@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertCircle, BadgeCheck, Check, FileText, MapPin, Package, Phone, ShieldCheck, Wrench } from "lucide-react";
 
-const SERVICE_PRODUCT: Record<string, string> = { inverters: "Inverter", "lithium-batteries": "Lithium battery", "solar-panels": "Solar panels" };
+const SERVICE_PRODUCT: Record<string, string> = { inverters: "Inverter", "lithium-batteries": "Lithium battery", "solar-panels": "Solar panels", "all-in-one": "All-in-One system" };
 import { site, waMessage, whatsappHref } from "@/config/site";
 import { getContact } from "@/lib/site-settings";
 import { availabilityLabel, compatibleProducts, getCatalogue, getProduct, productHref, relatedProducts, toCard } from "@/lib/catalog";

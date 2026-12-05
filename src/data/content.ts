@@ -31,8 +31,8 @@ export const solutions: Solution[] = [
       { title: "Room to grow", text: "Add batteries or panels later as your household's needs grow." },
     ],
     typical: [
-      { label: "Typical inverter", value: "5kVA hybrid" },
-      { label: "Typical storage", value: "5–10kWh LiFePO4" },
+      { label: "Typical inverter", value: "4.2–6.2kVA" },
+      { label: "Typical storage", value: "5–10kWh lithium" },
       { label: "Typical array", value: "6–10 panels" },
     ],
     categories: ["inverters", "lithium-batteries", "solar-panels"],
@@ -53,8 +53,8 @@ export const solutions: Solution[] = [
       { title: "Scalable systems", text: "7.5kVA and 10kVA inverters, plus parallel-capable batteries, for heavier loads." },
     ],
     typical: [
-      { label: "Typical inverter", value: "5–10kVA" },
-      { label: "Typical storage", value: "10–15kWh+" },
+      { label: "Typical inverter", value: "6.2–11kVA" },
+      { label: "Typical storage", value: "10–25kWh" },
       { label: "Typical array", value: "10–20 panels" },
     ],
     categories: ["inverters", "lithium-batteries", "solar-panels"],
@@ -75,7 +75,7 @@ export const solutions: Solution[] = [
       { title: "High-output panels", text: "550–650W modules maximise generation on large rooftops." },
     ],
     typical: [
-      { label: "Typical inverter", value: "10kVA+ in parallel" },
+      { label: "Typical inverter", value: "11kVA or more" },
       { label: "Typical storage", value: "30kWh+" },
       { label: "Typical array", value: "Sized to site" },
     ],
@@ -117,7 +117,7 @@ export const faqs: { q: string; a: string; group: string }[] = [
   {
     group: "Choosing a system",
     q: "Can I add more batteries or panels later?",
-    a: "Yes. HY Series batteries support up to 16 packs in parallel, and arrays can be extended within the limits of your inverter. We will help you plan for future expansion.",
+    a: "Usually, yes. Batteries and panels can often be added later within the limits of your inverter. Tell us your plans when you buy and we will size the system so it can grow.",
   },
   {
     group: "After-sales",
@@ -154,7 +154,7 @@ export const articles: Article[] = [
       { heading: "Step 1: list what must run together", text: "Write down the appliances you want powered during an outage and their wattage. It is usually on a label on the back or underside. A typical list might be LED lights (10W each), ceiling fans (70W each), a TV (100W), a fridge (150W) and a laptop (65W)." },
       { heading: "Step 2: add the running load", text: "Add the wattage of everything that could be on at the same time. This is your running load. A comfortable home setup often lands between 800W and 2,500W." },
       { heading: "Step 3: allow for surges and headroom", text: "Motors in fridges, freezers, pumps and air conditioners draw several times their rated power for a moment when they start. Add headroom of around 25%, and remember that kVA is not the same as kW. Many inverters deliver about 0.8kW per kVA, so a 5kVA inverter is roughly a 4kW inverter." },
-      { heading: "A rule of thumb", text: "For most homes without air conditioning, a 5kVA hybrid inverter is a good fit. Homes with several air conditioners, or businesses with motors and machines, should look at 7.5kVA or 10kVA, or parallel units." },
+      { heading: "A rule of thumb", text: "For most homes without air conditioning, a 4.2kVA or 6.2kVA inverter is a good fit. Homes with several air conditioners, or businesses with motors and machines, should look at 11kVA or a larger system." },
       { heading: "Get it confirmed", text: "Use our sizing guide for an estimate, then let our team review your list. Getting the size right first time saves money and protects your equipment." },
     ],
   },
@@ -167,8 +167,8 @@ export const articles: Article[] = [
     image: "/images/site/gen-tech-room.webp",
     body: [
       { text: "For years, tubular lead-acid batteries were the default for inverter systems in Nigeria. Lithium iron phosphate (LiFePO4) batteries now offer a better long-term deal for most solar users." },
-      { heading: "Usable capacity", text: "Lead-acid batteries should not be routinely discharged below about 50% if you want them to last. LiFePO4 batteries like the HY Series are rated for 95% or more depth of discharge, so you can use nearly all the energy you paid for." },
-      { heading: "Lifespan", text: "A good lead-acid battery may give several hundred cycles in daily use. The HY Series is rated for at least 6,000 cycles at 80% depth of discharge, which is many years of daily cycling." },
+      { heading: "Usable capacity", text: "Lead-acid batteries should not be routinely discharged below about 50% if you want them to last. Good LiFePO4 batteries are commonly rated for 90% or more depth of discharge, so you can use nearly all the energy you paid for." },
+      { heading: "Lifespan", text: "A good lead-acid battery may give several hundred cycles in daily use. Good LiFePO4 batteries are commonly rated for several thousand cycles, which is many years of daily cycling. Always check the rating on the datasheet." },
       { heading: "Maintenance and safety", text: "LiFePO4 batteries are sealed, need no topping-up and are among the most thermally stable lithium chemistries. A built-in BMS protects against over-charge, over-discharge and temperature extremes." },
       { heading: "The cost question", text: "Lithium costs more upfront. Measured per kWh delivered over the battery's life, it is usually far cheaper, because you replace it much less often and get more usable energy from every cycle." },
     ],

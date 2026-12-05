@@ -9,7 +9,7 @@ import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Browse Africell hybrid inverters, LiFePO4 lithium batteries and monocrystalline solar panels available from Africell Energy Solar, Aba.",
+  description: "Browse Africell inverters (1.5kVA to 11kVA), lithium batteries (5kWh to 25kWh), 550W and 650W solar panels and All-in-One units from Africell Energy Solar, Aba.",
   alternates: { canonical: "/products" },
 };
 
@@ -23,7 +23,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <PageHero
         eyebrow="Product centre"
         title="Solar products, engineered to work together"
-        intro="Explore our full range of inverters, lithium batteries and solar panels. Open any product for complete specifications, compatible products and a quick way to request a quote."
+        intro="Explore our full range of inverters, lithium batteries, solar panels and All-in-One units. Open any product for complete specifications, compatible products and a quick way to request a quote."
         crumbs={[{ label: "Products" }]}
       />
 

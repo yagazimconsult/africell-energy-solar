@@ -15,27 +15,27 @@ const SLIDES: HeroSlide[] = [
     eyebrow: "Now in Aba, Abia State",
     title: "Power that stays on,",
     highlight: "day and night.",
-    text: "Africell hybrid inverters, LiFePO4 lithium batteries and monocrystalline solar panels, with honest system sizing and local support from our Aba team.",
+    text: "Africell inverters, lithium batteries, solar panels and All-in-One units, with honest system sizing and local support from our Aba team.",
     primary: { label: "Explore products", href: "/products" },
     secondary: { label: "Size my system", href: "/support/sizing-guide" },
   },
   {
     image: "/images/site/gen-product-family.webp",
     focus: "70% center",
-    eyebrow: "The Africell Premium range",
+    eyebrow: "The Africell range",
     title: "One family of products,",
     highlight: "built to work together.",
-    text: "Hybrid inverters, wall-mounted and floor-standing LiFePO4 batteries from 5.12kWh to 15.36kWh, and solar panels from 180W to 650W.",
+    text: "Inverters from 1.5kVA to 11kVA, lithium batteries from 5kWh to 25kWh, 550W and 650W solar panels, and All-in-One units.",
     primary: { label: "View the range", href: "/products" },
     secondary: { label: "How much storage do I need?", href: "/support/sizing-guide" },
   },
   {
     image: "/images/site/gen-tech-room.webp",
     focus: "70% center",
-    eyebrow: "LiFePO4 lithium storage",
+    eyebrow: "Lithium storage",
     title: "Quiet, clean power",
     highlight: "through every outage.",
-    text: "HY Series batteries from 5.12kWh to 15.36kWh, with a built-in BMS, at least 6,000 cycles and room to expand to 16 packs.",
+    text: "Africell lithium batteries from 5kWh to 25kWh: no noise, no fuel, and power that lasts through the night.",
     primary: { label: "View batteries", href: "/products/lithium-batteries" },
     secondary: { label: "How much storage do I need?", href: "/support/sizing-guide" },
   },
@@ -61,7 +61,7 @@ const SLIDES: HeroSlide[] = [
   },
 ];
 
-const FEATURED = ["5kva-hybrid-inverter", "hy-lfp-512200-10kwh", "hy-lfp-512300-15kwh", "gl-mono-550w"];
+const FEATURED = ["africell-6-2kva-inverter", "africell-10kwh-lithium-battery", "africell-650w-solar-panel", "africell-all-in-one-2kwh"];
 
 export default async function HomePage() {
   const { categories, allProducts } = await getCatalogue();
@@ -74,9 +74,9 @@ export default async function HomePage() {
       <section className="border-b border-line bg-white">
         <dl className="container-x grid grid-cols-3 divide-x divide-line py-6 text-center">
           {[
-            ["5–10kVA", "Hybrid inverters"],
-            ["Up to 15.36kWh", "Per battery pack"],
-            ["180–650W", "Solar modules"],
+            ["1.5–11kVA", "Inverters"],
+            ["5–25kWh", "Lithium batteries"],
+            ["550–650W", "Solar panels"],
           ].map(([v, l]) => (
             <div key={l} className="px-2">
               <dt className="sr-only">{l}</dt>
@@ -92,10 +92,10 @@ export default async function HomePage() {
         <SectionHeading
           eyebrow="Products"
           title="Everything you need for a complete solar system"
-          intro="Three product families, designed to work together: inverters to convert, batteries to store and panels to generate."
+          intro="Inverters to convert, batteries to store and panels to generate, plus All-in-One units that put the inverter and battery in one box."
           action={{ label: "View all products", href: "/products" }}
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((cat) => {
             const count = cat.series.reduce((n, s) => n + s.products.length, 0);
             return (
@@ -132,9 +132,9 @@ export default async function HomePage() {
           />
           <ol className="mt-14 grid gap-4 md:grid-cols-4">
             {[
-              { icon: Sun, title: "Generate", text: "Monocrystalline panels turn sunlight into DC electricity.", href: "/products/solar-panels" },
+              { icon: Sun, title: "Generate", text: "Solar panels turn sunlight into DC electricity.", href: "/products/solar-panels" },
               { icon: Cpu, title: "Convert", text: "The hybrid inverter's MPPT charger harvests solar and powers your appliances.", href: "/products/inverters" },
-              { icon: BatteryCharging, title: "Store", text: "LiFePO4 batteries store surplus energy for evenings and outages.", href: "/products/lithium-batteries" },
+              { icon: BatteryCharging, title: "Store", text: "Lithium batteries store surplus energy for evenings and outages.", href: "/products/lithium-batteries" },
               { icon: HomeIcon, title: "Power", text: "Your home or business runs quietly, without generator noise or fumes.", href: "/solutions" },
             ].map((s, i) => (
               <li key={s.title} className="reveal relative">

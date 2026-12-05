@@ -53,6 +53,12 @@ only when you say so.)
 
 ## Log
 
+### 2026-12-05 — Website products now match the inventory
+- The website shows exactly the products Africell Aba stocks (from the inventory app): inverters 1.5, 4.2, 6.2 and 11kVA; lithium batteries 5kWh (24 V), 10, 15 and 25kWh (51.2 V); solar panels 550W and 650W (2 per carton); and a new **All-in-One Systems** category (1kWh/500W and 2kWh/1000W).
+- The old brochure models (5/7.5/10kVA inverters, HY and AF-WM batteries, 180–480W panels) are **hidden, not deleted**: they can be switched back on in Supabase (`is_published`).
+- Only facts from the inventory are shown; full datasheets are marked "being confirmed with Africell Lagos". Prices are not shown on the website.
+- The All-in-One picture is a drawing until a real photo is available. Battery and inverter pictures are the existing Africell product photos.
+
 ### 2026-12-01 — Website and inventory are live on Cloudflare
 - Website: https://africell-energy-solar.yagazimconsult.workers.dev
 - Inventory (staff only): https://africell-energy-solar.yagazimconsult.workers.dev/inventory

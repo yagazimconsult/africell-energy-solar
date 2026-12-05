@@ -195,9 +195,9 @@ export function relatedProducts(cat: Catalogue, entry: ProductEntry, limit = 4):
 
 // The sizes most often combined into a complete system, per category.
 const systemPicks: Record<string, string[]> = {
-  inverters: ["5kva-hybrid-inverter", "10kva-commercial-inverter"],
-  "lithium-batteries": ["hy-lfp-512200-10kwh", "hy-lfp-512300-15kwh"],
-  "solar-panels": ["gl-mono-550w"],
+  inverters: ["africell-6-2kva-inverter", "africell-11kva-inverter"],
+  "lithium-batteries": ["africell-10kwh-lithium-battery", "africell-15kwh-lithium-battery"],
+  "solar-panels": ["africell-550w-solar-panel"],
 };
 
 export function compatibleProducts(cat: Catalogue, entry: ProductEntry, limit = 3): ProductEntry[] {

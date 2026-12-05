@@ -17,24 +17,23 @@ const ranges: Record<string, { key: RangeKey; label: string; options: { label: s
     label: "Power",
     options: [
       { label: "Up to 5kVA", min: 0, max: 5 },
-      { label: "5–10kVA", min: 5.01, max: 10 },
+      { label: "Above 5kVA", min: 5.01, max: 999 },
     ],
   },
   "lithium-batteries": {
     key: "capacityKwh",
     label: "Capacity",
     options: [
-      { label: "Under 8kWh", min: 0, max: 8 },
-      { label: "8kWh and above", min: 8, max: 999 },
+      { label: "Under 10kWh", min: 0, max: 9.99 },
+      { label: "10kWh and above", min: 10, max: 999 },
     ],
   },
   "solar-panels": {
     key: "wattage",
     label: "Wattage",
     options: [
-      { label: "Under 400W", min: 0, max: 399 },
-      { label: "400–499W", min: 400, max: 499 },
-      { label: "500W and above", min: 500, max: 9999 },
+      { label: "Under 600W", min: 0, max: 599 },
+      { label: "600W and above", min: 600, max: 9999 },
     ],
   },
 };
