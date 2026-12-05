@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { CheckCircle2, Circle, Loader2, Printer, ShieldCheck } from "lucide-react";
 import { useInv } from "@/components/inventory/InventoryShell";
 import { ShipmentStatusBadge } from "@/components/inventory/badges";
+import { WaybillFiles } from "@/components/inventory/WaybillFiles";
 import { Alert, Badge, CheckCard, Card, DetailList, ErrorBox, Field, Loading, Modal, PageHeader, Table, btnGhost, btnPrimary, btnSun, inputCls, td, th } from "@/components/inventory/ui";
 import { inv } from "@/lib/inventory/client";
 import { errorMessage, useQuery } from "@/lib/inventory/hooks";
@@ -121,6 +122,8 @@ export default function ShipmentDetailPage() {
             {s.lagos_notes && <p className="mt-5 rounded-lg border-l-[3px] border-brand bg-slate-50 px-4 py-3 text-sm"><b>Note from Lagos:</b> {s.lagos_notes}</p>}
             {s.aba_notes && <p className="mt-3 rounded-lg border-l-[3px] border-sun-2 bg-slate-50 px-4 py-3 text-sm"><b>Note from Aba:</b> {s.aba_notes}</p>}
           </Card>
+
+          <WaybillFiles shipmentId={s.id} names={names} />
 
           <Card title="Items" pad={false}>
             <Table>

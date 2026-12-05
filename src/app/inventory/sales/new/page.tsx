@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Footprints, Loader2, Truck } from "lucide-react";
@@ -8,9 +8,9 @@ import { useInv } from "@/components/inventory/InventoryShell";
 import { Alert, Card, CheckCard, ErrorBox, Field, Loading, PageHeader, btnGhost, btnSun, inputCls } from "@/components/inventory/ui";
 import { inv } from "@/lib/inventory/client";
 import { errorMessage, useQuery } from "@/lib/inventory/hooks";
-import { fetchCustomers, fetchStock } from "@/lib/inventory/queries";
+import { fetchCustomers, fetchInvoice, fetchStock } from "@/lib/inventory/queries";
 import { formatNaira, localToIso, nowLocal, productTitle } from "@/lib/inventory/format";
-import { categories, categoryLabel, paymentLabel, type Sale } from "@/lib/inventory/types";
+import { categories, categoryLabel, paymentLabel, type Invoice, type Sale } from "@/lib/inventory/types";
 
 interface Line {
   product_id: string;
@@ -46,6 +46,24 @@ export default function NewSalePage() {
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // When opened from an invoice ("Customer paid: record sale"), the customer and goods are filled in.
+  const [fromInvoice, setFromInvoice] = useState<Invoice | null>(null);
+
+  useEffect(() => {
+    const invoiceId = new URLSearchParams(window.location.search).get("invoice");
+    if (!invoiceId) return;
+    fetchInvoice(invoiceId)
+      .then((v) => {
+        if (!v || v.status !== "open") return;
+        setFromInvoice(v);
+        setCustomerId(v.customer_id ?? "");
+        setName(v.customer_name);
+        setPhone(v.customer_phone ?? "");
+        setReference(v.invoice_no);
+        setLines(v.items.map((i) => ({ product_id: i.product_id, qty: String(i.qty), price: String(i.unit_price) })));
+      })
+      .catch(() => undefined);
+  }, []);
 
   const stockById = useMemo(() => new Map((data?.stock ?? []).map((s) => [s.product_id, s])), [data]);
   const total = lines.reduce((a, l) => a + (Number(l.qty) || 0) * (Number(l.price) || 0), 0);
@@ -120,6 +138,9 @@ export default function NewSalePage() {
       });
       if (rpcErr) throw new Error(rpcErr.message);
 
+      // Link the paid invoice to this receipt. The sale is already saved, so a failure here is not fatal.
+      if (fromInvoice) await inv().rpc("inv_set_invoice_status", { p_id: fromInvoice.id, p_status: "paid", p_sale_id: saleId });
+
       // The sale is saved. Attaching files is a separate step, so a failure here must not lose the sale.
       let uploadProblem = false;
       for (const f of files) {
@@ -147,6 +168,7 @@ export default function NewSalePage() {
   return (
     <>
       <PageHeader title="Record a sale" subtitle="Stock goes down automatically, a numbered receipt is created, and Lagos can see it." back={{ href: "/inventory/sales", label: "Sales & receipts" }} />
+      {fromInvoice && <div className="mb-5"><Alert tone="info" title={`From invoice ${fromInvoice.invoice_no}`}>The customer and goods are filled in from the invoice. Check the quantities, add the vehicle details and save. The invoice will be marked paid.</Alert></div>}
       <form onSubmit={submit} className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-6">
           <Card title="1. Customer" subtitle="Pick a saved customer or type a new one">

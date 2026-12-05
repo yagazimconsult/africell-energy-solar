@@ -169,6 +169,16 @@ export interface ReceiptFile {
   created_at: string;
 }
 
+export interface ShipmentFile {
+  id: string;
+  shipment_id: string;
+  storage_path: string;
+  file_name: string | null;
+  content_type: string | null;
+  uploaded_by: string | null;
+  created_at: string;
+}
+
 export interface Sale {
   id: string;
   receipt_no: string;
@@ -236,3 +246,38 @@ export const paymentLabel: Record<Sale["payment_method"], string> = {
   cheque: "Cheque",
   other: "Other",
 };
+
+export type InvoiceStatus = "open" | "paid" | "cancelled";
+
+export const invoiceStatusLabel: Record<InvoiceStatus, string> = { open: "Awaiting payment", paid: "Paid", cancelled: "Cancelled" };
+
+export interface InvoiceItem {
+  id: string;
+  invoice_id: string;
+  product_id: string;
+  product_name: string;
+  qty: number;
+  unit_price: number;
+  line_total: number;
+}
+
+/** A proforma invoice: a price offer sent before payment. It does not touch stock. */
+export interface Invoice {
+  id: string;
+  invoice_no: string;
+  customer_id: string | null;
+  customer_name: string;
+  customer_phone: string | null;
+  customer_address: string | null;
+  issued_on: string;
+  valid_until: string | null;
+  notes: string | null;
+  /** e.g. "Pickup at Aba store" or "Delivery to Umuahia: ₦20,000". */
+  delivery: string | null;
+  total: number;
+  status: InvoiceStatus;
+  sale_id: string | null;
+  created_by: string | null;
+  created_at: string;
+  items: InvoiceItem[];
+}

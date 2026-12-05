@@ -11,6 +11,7 @@ import {
   Boxes,
   ChevronRight,
   ClipboardList,
+  FileText,
   History,
   LayoutDashboard,
   LogOut,
@@ -39,6 +40,8 @@ interface InvAuth {
   can: {
     registerShipment: boolean;
     receiveShipment: boolean;
+    /** Attach the signed paper waybill (photo or PDF) to a shipment. */
+    attachWaybill: boolean;
     sell: boolean;
     adjustStock: boolean;
     editProducts: boolean;
@@ -62,6 +65,7 @@ function buildCan(role: InvRole): InvAuth["can"] {
   return {
     registerShipment: admin || role === "lagos",
     receiveShipment: admin || aba,
+    attachWaybill: admin || aba || role === "lagos",
     sell: admin || aba,
     adjustStock: admin || aba,
     editProducts: admin || aba,
@@ -98,6 +102,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { href: "/inventory/sales/new", label: "New sale", icon: ShoppingCart, roles: ["admin", "aba_staff"] },
       { href: "/inventory/sales", label: "Sales & receipts", icon: ReceiptText },
+      { href: "/inventory/invoices", label: "Invoices", icon: FileText },
       { href: "/inventory/customers", label: "Customers", icon: ClipboardList },
     ],
   },

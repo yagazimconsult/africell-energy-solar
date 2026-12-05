@@ -63,3 +63,33 @@ export function downloadCsv(filename: string, rows: (string | number | null | un
   a.click();
   URL.revokeObjectURL(url);
 }
+
+const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+function underThousand(n: number): string {
+  const h = Math.floor(n / 100);
+  const r = n % 100;
+  const rest = r < 20 ? ONES[r] : `${TENS[Math.floor(r / 10)]}${r % 10 ? "-" + ONES[r % 10] : ""}`;
+  return [h ? `${ONES[h]} hundred` : "", rest].filter(Boolean).join(" and ");
+}
+
+/** 912000 → "Nine hundred and twelve thousand naira only" (British style, as used on Nigerian invoices). */
+export function nairaInWords(amount: number): string {
+  let n = Math.floor(Math.abs(Number(amount) || 0));
+  const kobo = Math.round((Math.abs(Number(amount) || 0) - n) * 100);
+  if (n === 0 && kobo === 0) return "Zero naira only";
+  const parts: string[] = [];
+  const scales: [number, string][] = [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"], [1e3, "thousand"]];
+  for (const [v, w] of scales) {
+    if (n >= v) {
+      parts.push(`${underThousand(Math.floor(n / v))} ${w}`);
+      n %= v;
+    }
+  }
+  if (n) parts.push(n < 100 && parts.length ? `and ${underThousand(n)}` : underThousand(n));
+  let words = `${parts.join(" ")} naira`;
+  if (kobo) words += `, ${underThousand(kobo)} kobo`;
+  words += " only";
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
